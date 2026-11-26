@@ -1,0 +1,14 @@
+<title>Watchlist</title>
+<script>
+sidebar.onUpdate((threads) => {
+	const groups = { 'Event Subscriptions': [], 'Scheduled Only': [], 'Manual Threads': [] }
+	for (const t of threads) {
+		const subscribed = t.automations.some((source) => source !== 'schedule')
+		const lane = subscribed ? 'Event Subscriptions' : t.automations.includes('schedule') ? 'Scheduled Only' : 'Manual Threads'
+		groups[lane].push(t.id)
+	}
+	sidebar.layout(Object.entries(groups).map(([title, ids]) => ({
+		type: 'section', title, threads: ids, collapsed: title === 'Manual Threads',
+	})))
+})
+</script>

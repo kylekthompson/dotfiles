@@ -132,6 +132,13 @@ export function validateTrees(
 	for (const root of new Set(
 		[...plugins.keys()].map((path) => path.split('/')[0]),
 	)) {
+		if (root === 'sideviews') {
+			for (const path of plugins.keys()) {
+				if (path.split('/')[0] === root && !/^sideviews\/[a-z0-9-]{1,40}\/sideview\.html$/.test(path))
+					throw new Error(`Invalid sideview path: ${path}`)
+			}
+			continue
+		}
 		const entry = plugins.has(root)
 			? root
 			: [`${root}/index.ts`, `${root}/index.js`].find((path) =>
