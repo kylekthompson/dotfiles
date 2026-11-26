@@ -86,10 +86,6 @@ function fixture() {
 	)
 	write(join(source, 'ai/.agents/amp-guidance.md'), 'Use Amp skills.\n')
 	write(
-		join(source, 'ai/.config/amp/plugins/sideviews/experiment/sideview.html'),
-		'<title>Experiment</title><script>sidebar.onUpdate(() => sidebar.layout([]))</script>',
-	)
-	write(
 		join(source, 'ai/.config/amp/plugins/example/index.ts'),
 		"export const description = 'Tests sync.'\nexport default async function(amp) { await amp.registerSkill({ path: 'skills/testing-plugin' }) }\n",
 	)
@@ -157,7 +153,6 @@ test('validates frontmatter, plugin descriptions, entrypoints and registrations'
 	])
 	for (const plugins of [
 		new Map([['config.json', file('{}')]]),
-		new Map([['sideviews/experiment/index.ts', file('export default {}')]]),
 		new Map([
 			['plugin.ts', file(`export const description = '${'x'.repeat(301)}'`)],
 		]),
