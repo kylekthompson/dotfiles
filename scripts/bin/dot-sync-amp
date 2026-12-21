@@ -242,7 +242,10 @@ export function reconcile(
 		throw new Error(
 			'Reviewed revision is not the latest origin/main; check and review again',
 		)
-	const guidancePaths = ['ai/.agents/AGENTS.md', 'ai/.agents/amp-guidance.md']
+	const guidancePaths = ['ai/.agents/AGENTS.md']
+	const supplementPath = 'ai/.agents/amp-guidance.md'
+	if (git(source, 'ls-tree', '--name-only', revision, '--', supplementPath))
+		guidancePaths.push(supplementPath)
 	const guidanceParts = guidancePaths.map((path) => {
 		const content = run(source, 'git', ['show', `${revision}:${path}`])
 		if (

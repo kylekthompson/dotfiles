@@ -365,6 +365,32 @@ test('guidance handoff uses pinned source, distinguishes preview and publish, an
 	}
 })
 
+test('without an Amp supplement the handoff contains only the shared guidance', () => {
+	const f = fixture()
+	git(f.source, 'rm', 'ai/.agents/amp-guidance.md')
+	git(f.source, 'commit', '-m', 'Remove Amp supplement')
+	git(f.source, 'push', 'origin', 'main')
+	const revision = git(f.source, 'rev-parse', 'HEAD')
+	write(join(f.source, 'ai/.agents/amp-guidance.md'), 'Local only')
+	const output = spyOn(console, 'log').mockImplementation(() => {})
+	try {
+		reconcile(f.source, f.cache)
+		const handoff = output.mock.calls
+			.map(([line]) => String(line))
+			.find((line) => line.startsWith('{'))
+		expect(JSON.parse(handoff!)).toMatchObject({
+			sources: [
+				`https://github.com/kylekthompson/dotfiles/blob/${revision}/ai/.agents/AGENTS.md`,
+			],
+			update_setting: {
+				value: '# Global guidance\n\nKeep "exact" whitespace.\n',
+			},
+		})
+	} finally {
+		output.mockRestore()
+	}
+})
+
 test.each(['AGENTS.md', 'amp-guidance.md'])(
 	'empty or non-text %s blocks publication',
 	(path) => {

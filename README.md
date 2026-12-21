@@ -232,9 +232,9 @@ Bun 1.3.10). From this checkout, run:
 After stowing, the command is also available as `dot-sync-amp`. It fetches and
 pins the latest `origin/main`, without changing the dotfiles worktree. Only skills
 listed in `ai/.agents/amp-skills.json` and the complete `ai/.config/amp/plugins`
-tree are eligible for repository publication. `ai/.agents/AGENTS.md` (shared
-guidance) and `ai/.agents/amp-guidance.md` (Amp-only additions) are composed and
-handed off to the syncing Amp thread for the personal Global AGENTS.md setting;
+tree are eligible for repository publication. The script hands the syncing Amp
+thread the shared `ai/.agents/AGENTS.md` and any additions from the optional
+`ai/.agents/amp-guidance.md` for the personal Global AGENTS.md setting.
 `settings.json` and other configuration remain excluded.
 
 An empty skill list removes previously published standalone skills on publication;
@@ -299,11 +299,11 @@ up pushed global entries automatically.
 
 Every successful run also prints a single-line JSON handoff with type
 `amp-global-agent-guidance`, including when skills and plugins already match.
-It contains the exact shared base followed by two newlines, an
-`## Amp-specific guidance` heading, two newlines, and the exact Amp supplement.
-Both files must be nonempty UTF-8 text and come from the same pinned source
-revision. The handoff includes both source URLs, the preview/publish mode, and
-arguments for Amp's `get_settings` and `update_setting` tools.
+It contains the exact shared base. If the pinned revision includes an Amp
+supplement, the publisher appends two newlines, an `## Amp-specific guidance`
+heading, two newlines, and the exact supplement. Each source file must be
+nonempty UTF-8 text. The handoff includes the source URLs, the preview/publish
+mode, and arguments for Amp's `get_settings` and `update_setting` tools.
 The syncing thread should discover `amp.get_settings`
 and `amp.update_setting` with `tool_search`, then call them through `code_exec`:
 
